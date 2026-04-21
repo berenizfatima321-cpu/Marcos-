@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fighting Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .character { width: 150px; height: 150px; border: 1px solid #000; }
+        .health-bar { height: 10px; background-color: red; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Fighting Game</h1>
+    <div class="character" id="character1">
+        <h2>Character 1</h2>
+        <div class="health-bar" id="health1"></div>
+        <button onclick="attack(1)">Attack</button>
+    </div>
+    <div class="character" id="character2">
+        <h2>Character 2</h2>
+        <div class="health-bar" id="health2"></div>
+        <button onclick="attack(2)">Attack</button>
+    </div>
+    <script>
+        let health1 = 100;
+        let health2 = 100;
+        document.getElementById('health1').style.width = health1 + '%';
+        document.getElementById('health2').style.width = health2 + '%';
+
+        function attack(character) {
+            if (character === 1) {
+                health2 -= 10;
+                document.getElementById('health2').style.width = health2 + '%';
+            } else {
+                health1 -= 10;
+                document.getElementById('health1').style.width = health1 + '%';
+            }
+        }
+    </script>
+</body>
+</html>
